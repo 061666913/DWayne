@@ -1,0 +1,67 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "User Profile",
+      "description": "Stores user information and preferences.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string" },
+        "displayName": { "type": "string" },
+        "email": { "type": "string" },
+        "photoURL": { "type": "string" },
+        "role": { "type": "string", "enum": ["admin", "staff", "guest"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email"]
+    },
+    "Experience": {
+      "title": "Dining Experience",
+      "description": "Prepaid menus or special events.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "title": { "type": "string" },
+        "description": { "type": "string" },
+        "price": { "type": "number" },
+        "imageUrl": { "type": "string" },
+        "type": { "type": "string", "enum": ["tasting", "event", "deposit"] },
+        "category": { "type": "string", "enum": ["Fine Dining", "Winery", "Bar", "Casual", "Pop-up"] },
+        "location": { "type": "string" },
+        "availableSlots": { "type": "integer" }
+      },
+      "required": ["title", "price", "type", "category", "location"]
+    },
+    "Reservation": {
+      "title": "Reservation",
+      "description": "A booking for a table or experience.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "userId": { "type": "string" },
+        "experienceId": { "type": "string" },
+        "date": { "type": "string", "format": "date" },
+        "time": { "type": "string" },
+        "partySize": { "type": "integer" },
+        "status": { "type": "string", "enum": ["pending", "confirmed", "cancelled", "completed"] },
+        "paid": { "type": "boolean" },
+        "stripeSessionId": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "date", "time", "partySize"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": "UserProfile",
+      "description": "Private user profiles."
+    },
+    "/experiences/{experienceId}": {
+      "schema": "Experience",
+      "description": "Public dining experiences."
+    },
+    "/reservations/{reservationId}": {
+      "schema": "Reservation",
+      "description": "User reservations."
+    }
+  }
+}
